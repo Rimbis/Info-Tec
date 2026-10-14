@@ -1,26 +1,266 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escuela Tecnica Rafael Canton</title>
+
+
+    <style>
+        :root {
+            --tinta: #12304a;
+            --acero: #5c7a94;
+            --papel: #f3f6f9;
+            --linea: #d5dee7;
+            --acento: #f2b705;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Barlow", system-ui, sans-serif;
+            background: var(--papel);
+            color: var(--tinta);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        /* ---------- HEADER ---------- */
+        .encabezado {
+            background: var(--tinta);
+            color: var(--blanco);
+            border-bottom: 4px solid var(--acento);
+        }
+
+        .encabezado-superior {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 24px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .marca {
+            font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            line-height: 1;
+            color: var(--blanco);
+            text-decoration: none;
+        }
+
+        /* Sector de redes sociales (esquina derecha) */
+        .redes-sociales {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-left: 16px;
+            border-left: 2px solid var(--acero);
+        }
+
+        .redes-sociales span {
+            font-size: 0.85rem;
+            color: #b9c9d8;
+        }
+
+        .redes-sociales a {
+            color: var(--blanco);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--acero);
+        }
+
+        .redes-sociales a:hover {
+            border-bottom-color: var(--acento);
+        }
+
+        /* Menú horizontal */
+        .menu {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .menu ul {
+            list-style: none;
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #dbe6f0;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .menu a:hover,
+        .menu a[aria-current="page"] {
+            color: var(--blanco);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* ---------- CONTENIDO CENTRAL ---------- */
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 32px 16px;
+        }
+
+        /* ---------- CARRUSEL ---------- */
+        .carrusel {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: var(--tinta);
+            border: 1px solid var(--linea);
+            box-shadow: 0 6px 24px rgba(18, 48, 74, 0.18);
+            border-radius: 5%;
+        }
+
+        .cuerpoCarrusel {
+            display: flex;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: var(--acero);
+        }
+
+        .flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: rgba(18, 48, 74, 0.7);
+            color: var(--blanco);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .flecha:hover {
+            background: var(--acento);
+            color: var(--tinta);
+        }
+
+        .prev { left: 0; }
+        .next { right: 0; }
+
+        .puntos {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .punto {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--blanco);
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .punto.activo {
+            background: var(--acento);
+            border-color: var(--acento);
+        }
+
+        /* ---------- CELULARES ---------- */
+        @media (max-width: 600px) {
+            .redes-sociales {
+                border-left: 0;
+                padding-left: 0;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                padding: 12px 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cuerpoCarrusel {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 <body>
 
+    <header class="encabezado">
+        <div class="encabezado-superior">
+            <a class="marca" href="#">Técnica Nro 1</a>
 
-    <section class="carrusel" aria-label="Destinos destacados">
-        <div class="cuerpoCarrusel">
-            <img class="slide" src="img/lol.png" alt="" />
-            <img class="slide" src="img/" alt="" />
-            <img class="slide" src="img/" alt="" />
-            <img class="slide" src="img/" alt="" />
-            <img class="slide" src="img/" alt="" />
-            <img class="slide" src="img/" alt="" />
+            <!-- Sector de redes sociales -->
+            <div class="redes-sociales">
+                <span>Redes sociales</span>
+                <a href="https://www.instagram.com/biblioteca_tecnica1_brandsen/">Biblioteca</a>
+                <a href="https://www.facebook.com/tecnicabrandsen/">Facebook</a>
+            </div>
         </div>
-        <button class="flecha prev" aria-label="Anterior">&#10094;</button>
-        <button class="flecha next" aria-label="Siguiente">&#10095;</button>
-        <div class="puntos"></div>
-    </section>
+
+        <!-- Menú de tres opciones, horizontal -->
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="#" aria-current="page">Inicio</a></li>
+                <li><a href="#">Especialidades</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="carrusel" aria-label="Destinos destacados">
+            <div class="cuerpoCarrusel">
+                <img class="slide" src="img/lol.png" alt="" />
+                <img class="slide" src="img/" alt="" />
+                <img class="slide" src="img/" alt="" />
+                <img class="slide" src="img/" alt="" />
+                <img class="slide" src="img/" alt="" />
+                <img class="slide" src="img/" alt="" />
+            </div>
+            <button class="flecha prev" aria-label="Anterior">&#10094;</button>
+            <button class="flecha next" aria-label="Siguiente">&#10095;</button>
+            <div class="puntos"></div>
+        </section>
+    </main>
 
     <script>
 
@@ -70,8 +310,7 @@
 
         ir(0);
         reiniciar();
-        </script>
+    </script>
 
-    
 </body>
 </html>
