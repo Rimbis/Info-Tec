@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escuela Tecnica Rafael Canton</title>
+</head>
+<body>
+
+
+    <section class="carrusel" aria-label="Destinos destacados">
+        <div class="cuerpoCarrusel">
+            <img class="slide" src="img/lol.png" alt="" />
+            <img class="slide" src="img/" alt="" />
+            <img class="slide" src="img/" alt="" />
+            <img class="slide" src="img/" alt="" />
+            <img class="slide" src="img/" alt="" />
+            <img class="slide" src="img/" alt="" />
+        </div>
+        <button class="flecha prev" aria-label="Anterior">&#10094;</button>
+        <button class="flecha next" aria-label="Siguiente">&#10095;</button>
+        <div class="puntos"></div>
+    </section>
+
+    <script>
+
+        const carrusel = document.querySelector(".carrusel");
+        const cuerpoCarrusel = carrusel.querySelector(".cuerpoCarrusel");
+        const contPuntos = carrusel.querySelector(".puntos");
+        const total = cuerpoCarrusel.children.length;
+        let actual = 0;
+        let timer;
+
+        // Un punto por cada diapositiva
+        for (let i = 0; i < total; i++) {
+            const b = document.createElement("button");
+            b.className = "punto";
+            b.setAttribute("aria-label", "Ir a la imagen " + (i + 1));
+            b.addEventListener("click", () => {
+                ir(i);
+                reiniciar();
+            });
+            contPuntos.appendChild(b);
+        }
+
+
+        function ir(n) {
+            actual = (n + total) % total; // vuelve al inicio/final (bucle)
+            cuerpoCarrusel.style.transform = `translateX(-${actual * 100}%)`;
+            contPuntos.querySelectorAll(".punto").forEach((p, i) => p.classList.toggle("activo", i === actual));
+        }
+
+        function reiniciar() {
+            // autoplay cada 4 s
+            clearInterval(timer);
+            timer = setInterval(() => ir(actual + 1), 4000);
+        }
+
+        carrusel.querySelector(".prev").addEventListener("click", () => {
+            ir(actual - 1);
+            reiniciar();
+        });
+        carrusel.querySelector(".next").addEventListener("click", () => {
+            ir(actual + 1);
+            reiniciar();
+        });
+
+        carrusel.addEventListener("mouseenter", () => clearInterval(timer));
+        carrusel.addEventListener("mouseleave", reiniciar);
+
+        ir(0);
+        reiniciar();
+        </script>
+
+    
+</body>
+</html>
