@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escuela Tecnica Rafael Canton</title>
-
-
+    <title>Escuela Técnica Nro 1 "Ing. José Rafael Cantón" - Brandsen</title>
     <style>
         :root {
             --tinta: #12304a;
@@ -13,35 +12,42 @@
             --papel: #f3f6f9;
             --linea: #d5dee7;
             --acento: #f2b705;
-            --blanco: #ffffff;
+            --blanco: #fff
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
         }
 
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            font-family: "Barlow", system-ui, sans-serif;
+            font-family: system-ui, sans-serif;
             background: var(--papel);
             color: var(--tinta);
+            line-height: 1.6
         }
 
         a:focus-visible,
         button:focus-visible {
             outline: 3px solid var(--acento);
-            outline-offset: 2px;
+            outline-offset: 2px
         }
 
-        /* ---------- HEADER ---------- */
         .encabezado {
             background: var(--tinta);
             color: var(--blanco);
             border-bottom: 4px solid var(--acento);
+            position: sticky;
+            top: 0;
+            z-index: 10
         }
 
         .encabezado-superior {
@@ -52,57 +58,54 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            flex-wrap: wrap;
+            flex-wrap: wrap
         }
 
         .marca {
-            font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+            font-family: "Arial Narrow", sans-serif;
             font-size: clamp(2rem, 5vw, 2.8rem);
             font-weight: 700;
-            letter-spacing: 0.01em;
             line-height: 1;
             color: var(--blanco);
-            text-decoration: none;
+            text-decoration: none
         }
 
-        /* Sector de redes sociales (esquina derecha) */
         .redes-sociales {
             display: flex;
             align-items: center;
             gap: 14px;
             padding-left: 16px;
-            border-left: 2px solid var(--acero);
+            border-left: 2px solid var(--acero)
         }
 
         .redes-sociales span {
-            font-size: 0.85rem;
-            color: #b9c9d8;
+            font-size: .85rem;
+            color: #b9c9d8
         }
 
         .redes-sociales a {
             color: var(--blanco);
-            font-size: 0.95rem;
+            font-size: .95rem;
             font-weight: 500;
             text-decoration: none;
-            border-bottom: 1px solid var(--acero);
+            border-bottom: 1px solid var(--acero)
         }
 
         .redes-sociales a:hover {
-            border-bottom-color: var(--acento);
+            border-bottom-color: var(--acento)
         }
 
-        /* Menú horizontal */
         .menu {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 24px
         }
 
         .menu ul {
             list-style: none;
             display: flex;
             gap: 4px;
-            flex-wrap: wrap;
+            flex-wrap: wrap
         }
 
         .menu a {
@@ -112,40 +115,42 @@
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
-            border-radius: 8px 8px 0 0;
+            border-radius: 8px 8px 0 0
         }
 
         .menu a:hover,
-        .menu a[aria-current="page"] {
+        .menu a.activo {
             color: var(--blanco);
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, .12)
         }
 
-        /* ---------- CONTENIDO CENTRAL ---------- */
         main {
             flex: 1;
-            display: grid;
-            place-items: center;
-            padding: 32px 16px;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 56px
         }
 
-        /* ---------- CARRUSEL ---------- */
+        section[id] {
+            scroll-margin-top: 130px
+        }
+
         .carrusel {
             position: relative;
             width: 100%;
-            max-width: 960px;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 16/9;
             overflow: hidden;
             background: var(--tinta);
             border: 1px solid var(--linea);
-            box-shadow: 0 6px 24px rgba(18, 48, 74, 0.18);
-            border-radius: 5%;
+            box-shadow: 0 6px 24px rgba(18, 48, 74, .18);
+            border-radius: 5%
         }
 
         .cuerpoCarrusel {
             display: flex;
             height: 100%;
-            transition: transform 0.6s ease;
+            transition: transform .6s ease
         }
 
         .slide {
@@ -153,7 +158,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            background: var(--acero);
+            background: var(--acero)
         }
 
         .flecha {
@@ -163,19 +168,24 @@
             width: 44px;
             height: 44px;
             border: 0;
-            background: rgba(18, 48, 74, 0.7);
+            background: rgba(18, 48, 74, .7);
             color: var(--blanco);
             font-size: 1.2rem;
-            cursor: pointer;
+            cursor: pointer
         }
 
         .flecha:hover {
             background: var(--acento);
-            color: var(--tinta);
+            color: var(--tinta)
         }
 
-        .prev { left: 0; }
-        .next { right: 0; }
+        .prev {
+            left: 0
+        }
+
+        .next {
+            right: 0
+        }
 
         .puntos {
             position: absolute;
@@ -184,7 +194,7 @@
             right: 0;
             display: flex;
             justify-content: center;
-            gap: 8px;
+            gap: 8px
         }
 
         .punto {
@@ -194,123 +204,760 @@
             border: 2px solid var(--blanco);
             background: transparent;
             cursor: pointer;
-            padding: 0;
+            padding: 0
         }
 
         .punto.activo {
             background: var(--acento);
-            border-color: var(--acento);
+            border-color: var(--acento)
         }
 
-        /* ---------- CELULARES ---------- */
-        @media (max-width: 600px) {
+        hr {
+            border: 0;
+            border-top: 2px solid var(--linea);
+            margin: 40px 0
+        }
+
+        h1 {
+            font-family: "Arial Narrow", sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            line-height: 1.1;
+            margin-bottom: 12px
+        }
+
+        h2 {
+            font-family: "Arial Narrow", sans-serif;
+            font-size: 1.9rem;
+            margin-bottom: 14px;
+            padding-left: 12px;
+            border-left: 5px solid var(--acento)
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin-bottom: 4px
+        }
+
+        p {
+            max-width: 70ch;
+            margin-bottom: 12px
+        }
+
+        .especialidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 16px
+        }
+
+        .especialidades article {
+            background: var(--blanco);
+            border: 1px solid var(--linea);
+            border-top: 4px solid var(--acero);
+            padding: 18px;
+            border-radius: 8px
+        }
+
+        .especialidades article:nth-child(2) {
+            border-top-color: var(--acento)
+        }
+
+        .especialidades article:nth-child(3) {
+            border-top-color: var(--tinta)
+        }
+
+        figure {
+            background: var(--blanco);
+            border: 1px solid var(--linea);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0
+        }
+
+        figure img {
+            width: 100%;
+            display: block;
+            border-radius: 4px;
+            background: var(--linea);
+            min-height: 200px
+        }
+
+        figcaption {
+            font-size: .9rem;
+            color: var(--acero);
+            margin-top: 8px
+        }
+
+        .grupo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 8px
+        }
+
+        .grupo ul {
+            list-style: none
+        }
+
+        .grupo li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--linea);
+            font-size: .95rem
+        }
+
+        .grupo li strong {
+            display: block
+        }
+
+        .grupo li small {
+            color: var(--acero);
+            font-size: .88rem
+        }
+
+        .fallecido {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 0 7px;
+            font-size: .78rem;
+            font-weight: 600;
+            background: var(--tinta);
+            color: var(--blanco);
+            border-radius: 10px
+        }
+
+        .nota {
+            font-size: .9rem;
+            color: var(--acero)
+        }
+
+        .egresados {
+            background: var(--tinta);
+            color: var(--blanco);
+            padding: 24px;
+            border-radius: 8px;
+            border-left: 6px solid var(--acento)
+        }
+
+        .egresados h2 {
+            border: 0;
+            padding: 0
+        }
+
+        .fotos-egresados {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .fotos-egresados img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 6px;
+            background: var(--acero)
+        }
+
+        footer {
+            background: var(--tinta);
+            color: #b9c9d8;
+            text-align: center;
+            padding: 20px 16px;
+            font-size: .9rem
+        }
+
+        @media(max-width:600px) {
             .redes-sociales {
                 border-left: 0;
                 padding-left: 0;
-                flex-wrap: wrap;
+                flex-wrap: wrap
             }
 
             .menu a {
-                padding: 12px 14px;
+                padding: 12px 14px
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
+        @media(prefers-reduced-motion:reduce) {
             .cuerpoCarrusel {
-                transition: none;
+                transition: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        /* Contenido oculto de "Ver más" */
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Botón discreto y elegante dentro de las tarjetas y galerías */
+        .btn-desplegar {
+            display: inline-block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 8px 12px;
+            background: var(--papel);
+            border: 1px solid var(--linea);
+            color: var(--tinta);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .btn-desplegar:hover {
+            background: var(--tinta);
+            color: var(--blanco);
+            border-color: var(--tinta);
+        }
+
+        /* Ajuste si el botón está en la sección oscura de egresados */
+        .egresados .btn-desplegar {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--acero);
+            color: var(--blanco);
+            max-width: 250px;
+            display: block;
+            margin: 12px auto 0 auto;
+        }
+
+        .egresados .btn-desplegar:hover {
+            background: var(--acento);
+            color: var(--tinta);
+            border-color: var(--acento);
+        }
+
+        /* Historia: entrevista y aside del equipo de fútbol */
+        .entrevista {
+            margin-top: 28px
+        }
+
+        .entrevista h3 {
+            margin-top: 22px
+        }
+
+        .entrevista .cita-datos {
+            color: var(--acero);
+            font-size: .95rem
+        }
+
+        .historia-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 32px;
+            align-items: start;
+            margin-top: 28px
+        }
+
+        .historia-layout .entrevista {
+            margin-top: 0
+        }
+
+        .aside-futbol {
+            padding: 16px;
+            background: var(--blanco);
+            border: 1px solid var(--linea);
+            border-top: 5px solid var(--acento);
+            border-radius: 8px;
+            font-size: .9rem
+        }
+
+        .aside-futbol h3 {
+            font-size: 1.25rem;
+            margin: 0 0 8px
+        }
+
+        .aside-futbol h4 {
+            font-size: 1rem;
+            margin: 14px 0 2px
+        }
+
+        .aside-futbol p {
+            margin-bottom: 10px
+        }
+
+        .aside-futbol figure {
+            margin: 10px 0;
+            padding: 8px
+        }
+
+        .aside-futbol figure img {
+            min-height: 0
+        }
+
+        .aside-futbol .grupo {
+            grid-template-columns: 1fr;
+            gap: 0
+        }
+
+        .aside-futbol .grupo li {
+            padding: 8px 0;
+            font-size: .88rem
+        }
+
+        @media(max-width:860px) {
+            .historia-layout {
+                grid-template-columns: 1fr
             }
         }
     </style>
 </head>
-<body>
 
+<body>
     <header class="encabezado">
         <div class="encabezado-superior">
-            <a class="marca" href="#">Técnica Nro 1</a>
-
-            <!-- Sector de redes sociales -->
+            <a class="marca" href="#inicio">Técnica Ing. José Rafael Cantón</a>
             <div class="redes-sociales">
                 <span>Redes sociales</span>
                 <a href="https://www.instagram.com/biblioteca_tecnica1_brandsen/">Biblioteca</a>
                 <a href="https://www.facebook.com/tecnicabrandsen/">Facebook</a>
             </div>
         </div>
-
-        <!-- Menú de tres opciones, horizontal -->
         <nav class="menu" aria-label="Menú principal">
             <ul>
-                <li><a href="#" aria-current="page">Inicio</a></li>
-                <li><a href="#">Especialidades</a></li>
-                <li><a href="#">Contacto</a></li>
+                <li><a href="#inicio" class="activo">Inicio</a></li>
+                <li><a href="#especialidades">Especialidades</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#egresados">Viaje de egresados</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section class="carrusel" aria-label="Destinos destacados">
-            <div class="cuerpoCarrusel">
-                <img class="slide" src="img/lol.png" alt="" />
-                <img class="slide" src="img/" alt="" />
-                <img class="slide" src="img/" alt="" />
-                <img class="slide" src="img/" alt="" />
-                <img class="slide" src="img/" alt="" />
-                <img class="slide" src="img/" alt="" />
+        <section id="inicio">
+            <div class="carrusel" aria-label="Fotos destacadas">
+                <div class="cuerpoCarrusel">
+                    <img class="slide" src="img/Marotías-Logo-Técnica.webp" alt="Foto destacada 1">
+                    <img class="slide" src="img/ACTO-40-AÑOS.webp" alt="Foto destacada 2">
+                    <img class="slide" src="img/egresados2011.webp" alt="Foto destacada 3">
+                    <img class="slide" src="img/Recuerdo (4).webp" alt="Foto destacada 4">
+                </div>
+                <button class="flecha prev" aria-label="Anterior">&#10094;</button>
+                <button class="flecha next" aria-label="Siguiente">&#10095;</button>
+                <div class="puntos"></div>
             </div>
-            <button class="flecha prev" aria-label="Anterior">&#10094;</button>
-            <button class="flecha next" aria-label="Siguiente">&#10095;</button>
-            <div class="puntos"></div>
+            <hr>
+            <h1>Técnica Nro 1 "Ing. José Rafael Cantón"</h1>
+            <p>Escuela técnica de Brandsen, Buenos Aires. Funciona desde 1962, cuando comenzó como Escuela Técnica
+                Industrial, y forma técnicos con una fuerte base de taller y de estudio.</p>
+        </section>
+
+        <hr>
+
+        <section id="especialidades">
+            <h2>Especialidades</h2>
+            <p>Actualmente la escuela cuenta con tres especialidades.</p>
+
+            <div class="especialidades">
+
+                <!-- ELECTROMECÁNICA -->
+                <article>
+                    <h3>Electromecánica</h3>
+                    <p><strong>¿En qué se basa la especialidad?</strong><br>
+                        La especialidad de Técnico en Electromecánica forma técnicos capacitados para el diseño,
+                        montaje, instalación, mantenimiento y reparación de sistemas mecánicos, eléctricos, neumáticos e
+                        hidráulicos utilizados en la industria moderna.</p>
+
+                    <p><strong>¿Qué actividades se realizan?</strong></p>
+                    <ul>
+                        <li>Diseño y montaje de instalaciones eléctricas industriales y domiciliarias.</li>
+                        <li>Mecanizado de piezas utilizando tornos, fresadoras y herramientas de banco.</li>
+                        <li>Programación de automatismos y controladores lógicos programables (PLC).</li>
+                        <li>Mantenimiento preventivo y correctivo de maquinaria y equipos industriales.</li>
+                        <li>Armado y prueba de circuitos neumáticos e hidráulicos de potencia.</li>
+                        <li>Interpretación de planos técnicos, esquemas eléctricos y mecánicos.</li>
+                    </ul>
+
+                    <p><strong>¿Qué conocimientos y habilidades se desarrollan?</strong></p>
+                    <ul>
+                        <li>Comprender principios fundamentales de física, electricidad, electrónica y mecánica.</li>
+                        <li>Manejar herramientas de precisión, instrumental de medición y maquinaria industrial.</li>
+                        <li>Diagnosticar y resolver fallas complejas en sistemas electromecánicos.</li>
+                        <li>Diseñar e interpretar planos mediante software de diseño técnico (CAD).</li>
+                        <li>Aplicar normas de seguridad e higiene laboral en entornos industriales.</li>
+                        <li>Trabajar en equipo de forma organizada y responsable.</li>
+                    </ul>
+
+                    <p><strong>¿Cuál es el ámbito laboral del Técnico en Electromecánica?</strong></p>
+                    <ul>
+                        <li>Industrias manufactureras, metalmecánicas y de ensamblaje.</li>
+                        <li>Plantas de generación y distribución de energía eléctrica.</li>
+                        <li>Empresas de automatización y control industrial.</li>
+                        <li>Servicios de mantenimiento y montaje electromecánico.</li>
+                        <li>Talleres de mecanizado, soldadura y reparación de maquinaria.</li>
+                        <li>Emprendimientos propios de instalaciones y servicios técnicos.</li>
+                    </ul>
+                </article>
+
+                <!-- PROGRAMACIÓN -->
+                <article>
+                    <h3>Programación</h3>
+                    <p><strong>¿En qué se basa la especialidad?</strong><br>
+                        La especialidad de Técnico en Programación está dedicada al desarrollo de software, la lógica
+                        algorítmica y la resolución de problemas informáticos. Prepara a los estudiantes para crear
+                        aplicaciones web, móviles y de escritorio, además de comprender la infraestructura de redes y
+                        hardware. Cuenta con ejercicios frecuentes de problematicas nuevas, enseñando como la
+                        Programación se encuentra a nuestro alcance en cualquier tipo de situación.</p>
+
+                    <p><strong>¿Qué actividades se realizan?</strong></p>
+                    <ul>
+                        <li>Desarrollo de sitios y aplicaciones web (frontend y backend).</li>
+                        <li>Diseño, modelado y administración de bases de datos relacionales y no relacionales.</li>
+                        <li>Programación de sistemas orientados a objetos y estructuras de datos.</li>
+                        <li>Creación de proyectos de robótica e integración de hardware con software.</li>
+                        <li>Configuración de redes de computadoras y entornos de servidores.</li>
+                        <li>Control de versiones de código y trabajo colaborativo mediante repositorios.</li>
+                    </ul>
+
+                    <p><strong>¿Qué conocimientos y habilidades se desarrollan?</strong></p>
+                    <ul>
+                        <li>Dominar diversos lenguajes de programación y maquetación web.</li>
+                        <li>Desarrollar el razonamiento lógico, analítico y la capacidad de abstracción.</li>
+                        <li>Diseñar algoritmos eficientes para la resolución de problemas informáticos.</li>
+                        <li>Gestionar el ciclo de vida del software y metodologías de desarrollo.</li>
+                        <li>Documentar código y estructurar proyectos informáticos escalables.</li>
+                        <li>Aprender de manera autónoma para adaptarse a nuevas tecnologías.</li>
+                    </ul>
+
+                    <p><strong>¿Cuál es el ámbito laboral del Técnico en Programación?</strong></p>
+                    <ul>
+                        <li>Empresas de desarrollo de software y tecnología (IT).</li>
+                        <li>Áreas de sistemas e informática en empresas públicas y privadas.</li>
+                        <li>Desarrollo web y de aplicaciones móviles de manera independiente (freelance).</li>
+                        <li>Administración de bases de datos y soporte de sistemas.</li>
+                        <li>Mantenimiento, configuración y seguridad de redes informáticas.</li>
+                        <li>Emprendimientos de base tecnológica y startups.</li>
+                    </ul>
+                </article>
+
+                <!-- QUÍMICA -->
+                <article>
+                    <h3>Química</h3>
+                    <p><strong>¿En qué se basa la especialidad?</strong><br>
+                        La especialidad de Técnico Químico se basa en el estudio de la materia, sus propiedades, sus
+                        transformaciones y las aplicaciones de la química en la vida cotidiana y en la industria. A lo
+                        largo de la formación, los estudiantes adquirirán conocimientos científicos y técnicos que les
+                        permitirán comprender fenómenos químicos, realizar experiencias de laboratorio, analizar
+                        sustancias y participar en procesos de producción y control de calidad.</p>
+                    <p><strong>¿Qué actividades se realizan?</strong></p>
+                    <ul>
+                        <li>Prácticas de laboratorio: utilización de instrumentos, materiales y equipos para realizar
+                            experiencias.</li>
+                        <li>Análisis químicos: identificación de sustancias y determinación de propiedades físicas y
+                            químicas.</li>
+                        <li>Ensayos y experimentación: observación de reacciones y estudio de las transformaciones de
+                            la materia.</li>
+                        <li>Control de calidad: análisis de materias primas, productos y muestras.</li>
+                        <li>Estudio de procesos industriales: comprensión de las etapas que intervienen en la
+                            elaboración de productos.</li>
+                        <li>Cuidado del ambiente: estudio de muestras ambientales y manejo responsable de residuos.
+                        </li>
+                        <li>Proyectos técnicos: planificación de experiencias, registro de datos y elaboración de
+                            informes.</li>
+                    </ul>
+
+                    <p><strong>¿Qué conocimientos y habilidades se desarrollan?</strong></p>
+                    <ul>
+                        <li>Comprender conceptos de química general, química orgánica, física y otras áreas
+                            científico-tecnológicas.</li>
+                        <li>Utilizar correctamente materiales, instrumentos y equipos de laboratorio.</li>
+                        <li>Realizar cálculos, mediciones, preparaciones y análisis químicos.</li>
+                        <li>Observar fenómenos, formular hipótesis e interpretar resultados experimentales.</li>
+                        <li>Registrar información técnica y elaborar informes claros y precisos.</li>
+                        <li>Resolver problemas mediante el razonamiento lógico y el pensamiento científico.</li>
+                        <li>Trabajar en equipo, organizar tareas y comunicar resultados.</li>
+                        <li>Aplicar normas de higiene, seguridad y protección ambiental.</li>
+                    </ul>
+
+                    <p><strong>¿Cuál es el ámbito laboral del Técnico Químico?</strong></p>
+                    <ul>
+                        <li>Laboratorios de análisis y ensayos técnicos.</li>
+                        <li>Industrias químicas y petroquímicas.</li>
+                        <li>Industria alimentaria: controles de calidad de materias primas y productos.</li>
+                        <li>Industria farmacéutica y cosmética.</li>
+                        <li>Área ambiental: análisis de muestras de agua, suelo y aire.</li>
+                        <li>Plantas de producción: seguimiento de operaciones y control de variables.</li>
+                        <li>Investigación y desarrollo: asistencia técnica en proyectos experimentales.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="historia">
+            <h2>Nuestra historia</h2>
+            <p>La historia de la escuela comienza en 1962, con un antecedente en 1960, cuando se creó la escuela
+                secundaria gracias al impulso de varios profesores, entre ellos el profesor Diluva, su primer director.
+                La Escuela Técnica Industrial empezó a funcionar de manera independiente hacia fines de 1962, bajo la
+                regencia del ingeniero Rafael Cantón, quien más adelante le daría su nombre a la institución. Al
+                principio no tenía edificio propio: las clases teóricas se daban en el Jardín Municipal y los talleres
+                funcionaban en distintos lugares, como un salón de la Escuela Primaria N.º 1.</p>
+
+            <div class="historia-layout">
+            <article class="entrevista">
+                <h2>Entrevista a Alfonso Apaolaza</h2>
+                <p class="cita-datos">Conocido como el Vasco. Ingresó en 1964, se recibió de técnico mecánico en 1969 y
+                    trabajó 41 años en la escuela, 21 de ellos como jefe de taller.</p>
+
+                <h3>De alumno a trabajador de la escuela</h3>
+                <p>Cuando Alfonso entró, había dos especialidades: Mecánica y Electricidad. Eligió Mecánica y estudió
+                    seis años. Después cursó Ingeniería Mecánica en la Universidad Nacional de La Plata, y en 1970
+                    empezó a trabajar en la escuela como pañolero, el encargado del pañol. Con el tiempo fue también
+                    docente y jefe de taller, y además dirigió durante 30 años otra escuela técnica.</p>
+                <p>Creció en el campo. Sus padres no tenían grandes posibilidades económicas, pero creían que el estudio
+                    era la mejor herencia para sus hijos. Su maestra de primaria vio que le gustaba construir y
+                    fabricar objetos, y le recomendó la Técnica. Para ingresar se preparó con un manual de Matemática y
+                    Lengua. Más tarde pudo pagar la universidad con su sueldo de pañolero, viajando desde la zona rural
+                    hasta Brandsen y de ahí a La Plata.</p>
+
+                <h3>Especialidades y talleres</h3>
+                <p>En 1970 egresaron los primeros técnicos químicos y electromecánicos, ya que Mecánica pasó a ser
+                    Electromecánica. Alfonso llevó a la escuela lo que aprendía de metalurgia y fundición e incorporó un
+                    taller de Fundición, donde trabajaban con aluminio. Funcionó cuatro o cinco años.</p>
+                <p>En los años superiores se trabajaba con tornos, fresadoras y limadoras. Se construían piezas desde
+                    cero: por ejemplo, se fundía el cuerpo de una fresadora manual y después se lo mecanizaba,
+                    engranajes incluidos. La escuela también hizo trabajos para otras instituciones y empresas, como un
+                    convenio con Ferrocarriles Argentinos para fabricar ejes de metal de unos tres metros. Muchos
+                    profesores iban los sábados a producir, porque consideraban que la escuela se construía entre todos.
+                </p>
+                <p>Entre fines de los años ochenta y fines del siglo XX existió el Plan Dual: tres días de clases
+                    teóricas en la escuela y dos días completos de trabajo en una fábrica, pensado para quienes
+                    necesitaban trabajar y a la vez terminar su formación técnica.</p>
+
+                <h3>Disciplina y convivencia</h3>
+                <p>Antes las normas eran más estrictas: saco azul, camisa, corbata y pelo corto. En los talleres, las
+                    reglas de seguridad eran fundamentales; Alfonso recordó un accidente en el que una máquina atrapó el
+                    cabello de una alumna. Para él, la disciplina no es autoritarismo, sino cumplir horarios, respetar a
+                    los compañeros, cuidar la higiene y la seguridad, y comprometerse con las tareas.</p>
+                <p>En sus primeros años no había mujeres en Mecánica ni en Electricidad. Las alumnas se incorporaron más
+                    adelante, sobre todo con la especialidad de Química. Como director, intentaba escuchar a todas las
+                    partes antes de decidir, porque muchos conflictos tenían antecedentes que no se conocían, y prefería
+                    el entendimiento antes que el castigo.</p>
+
+                <h3>Una escuela para toda la región</h3>
+                <p>Durante mucho tiempo fue una de las pocas escuelas con formación técnica y recibía estudiantes de San
+                    Vicente, Guernica, Monte, General Belgrano y otras localidades. Al principio los cursos no siempre
+                    se completaban, y los docentes visitaban otras escuelas para explicar qué ofrecía la técnica. Con
+                    los años ganó prestigio por dar conocimientos prácticos y una salida laboral.</p>
+                <p>La Expo Técnica mostraba los proyectos de los alumnos. La escuela actual tuvo una exposición en 1999,
+                    antes de que empezaran las clases allí en el año 2000. Alfonso participó desde las primeras
+                    ediciones y ayudaba a organizarlas.</p>
+
+                <h3>Tecnología y forma de enseñar</h3>
+                <p>Cuando estudiaba se calculaba a mano, con tablas de logaritmos y reglas de cálculo; su primera
+                    calculadora científica llegó en la universidad. Reconoce que la tecnología aceleró muchas tareas,
+                    pero sostiene que no hay que dejar de lado el razonamiento, la escritura y la capacidad de resolver
+                    problemas por cuenta propia.</p>
+                <p>Como profesor explicaba en el pizarrón con dibujos y ejemplos cotidianos: una pelota, un avión o una
+                    mosca para enseñar trayectoria y desplazamiento. Como jefe de taller creó el “curriculómetro”, un
+                    gran cuadro en la pared con los contenidos de cada curso y las planificaciones de los profesores,
+                    una especie de sistema de organización digital hecho a mano.</p>
+
+                <h3>Lo que debe mantenerse</h3>
+                <p>Con los años cambiaron los edificios, las especialidades, las herramientas y la tecnología, pero para
+                    Alfonso hay valores que permanecen: el respeto, la responsabilidad, la disciplina de trabajo, el
+                    conocimiento y las ganas de aprender.</p>
+            </article>
+
+            <!-- ASIDE: el equipo de fútbol -->
+            <aside class="aside-futbol" aria-labelledby="titulo-futbol">
+                <h3 id="titulo-futbol">Aparte: el equipo de fútbol</h3>
+                <p>Alrededor de 1975 se formó la Asociación de Fútbol de la Escuela Industrial, con equipos de
+                    profesores y alumnos de distintas divisiones. También había olimpiadas deportivas entre la escuela
+                    secundaria y la técnica. Después de los partidos solían compartir asados, y esa camaradería
+                    fortalecía la relación entre quienes formaban parte de la institución. Este es un recuerdo de
+                    quienes hicieron la escuela y también compartían la cancha.</p>
+                <figure>
+                    <img src="img/Equipo-de-futbol.webp" alt="Equipo de fútbol de la escuela técnica">
+                    <figcaption>Equipo de fútbol de Técnica.</figcaption>
+                </figure>
+                <p class="nota">Las personas marcadas con <span class="fallecido">fallecido</span> ya no están con
+                    nosotros.</p>
+
+                <div class="grupo">
+                    <div>
+                        <h4>Parados, de izquierda a derecha</h4>
+                        <ul>
+                            <li><strong>Jorge Pennesi</strong><small>Preceptor</small></li>
+                            <li><strong>Chiquitín Álvarez</strong><small>Colaborador externo</small></li>
+                            <li><strong>Francisco Rosales</strong><span class="fallecido">fallecido</span><small>Técnico
+                                    EM egresado de la escuela, profesor de talleres del ciclo básico</small></li>
+                            <li><strong>Ing. Juan Carlos Trasierra</strong><span
+                                    class="fallecido">fallecido</span><small>Ingeniero electricista, técnico EM
+                                    egresado de la escuela, profesor del área profesional de electricidad del ciclo
+                                    superior</small></li>
+                            <li><strong>Ing. Carabajal</strong><small>Ingeniero electricista, ciclo superior Tec.
+                                    EM</small></li>
+                            <li><strong>Ing. Carlos Brusa</strong><small>Ingeniero en Telecomunicaciones, ciclo
+                                    superior Tec. EM</small></li>
+                            <li><strong>Ing. Juan Pedro Cacioli</strong><small>Ingeniero mecánico, jefe de talleres y
+                                    profesor de taller, en particular de carpintería</small></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Agachados</h4>
+                        <ul>
+                            <li><strong>Abogado Julio Storni</strong><span
+                                    class="fallecido">fallecido</span><small>Asignaturas del área de Educación
+                                    Cívica</small></li>
+                            <li><strong>Contador Adolfo Wallasch</strong><small>Asignaturas del área de
+                                    contabilidad</small></li>
+                            <li><strong>Alcides Villano</strong><span class="fallecido">fallecido</span><small>Asistente
+                                    social</small></li>
+                            <li><strong>Julio Zudaire</strong><small>Preceptor fundador: comenzó con la Escuela Técnica
+                                    Industrial en 1962 y se jubiló como jefe de preceptores, creemos que en
+                                    2019.</small></li>
+                            <li><strong>Alfonso Apaolaza</strong><small>Técnico mecánico de la tercera promoción de la
+                                    ETI y luego ingeniero mecánico. Fue pañolero, profesor de talleres, de física y del
+                                    ciclo superior. Se jubiló como jefe de taller (21 años en el cargo), con 41 años de
+                                    docencia en la escuela, del 01/02/1970 al 11/03/2011.</small></li>
+                            <li><strong>Prof. Néstor Mario Bustos</strong><span
+                                    class="fallecido">fallecido</span><small>Profesor en Disciplinas Técnicas. Empezó
+                                    como profesor del taller de ajuste a mano y se jubiló como director de la
+                                    escuela.</small></li>
+                            <li><strong>Miguel Ángel (Miky) Álvarez</strong><span
+                                    class="fallecido">fallecido</span><small>Técnico EM, egresado de la escuela y
+                                    colaborador</small></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="egresados" class="egresados">
+            <h2>Viaje de egresados</h2>
+            <div class="fotos-egresados">
+                <img src="img/Bariloche-4-2012.webp" alt="Viaje de egresados, foto 1">
+                <img src="img/Bariloche-2-2012.webp" alt="Viaje de egresados, foto 2">
+                <img src="img/viejeDeEgresados1991.webp" alt="Viaje de egresados, foto 3">
+                <img src="img/Bariloche-5-2012.webp" alt="Viaje de egresados, foto 4">
+                <img src="img/Bariloche-3-2012.webp" alt="Viaje de egresados, foto 5">
+                <img src="img/Bariloche-6-2012.webp" alt="Viaje de egresados, foto 6">
+            </div>
+        </section>
+
+        <hr>
+        <section id="desfile" class="desfile">
+            <h2>Desfile y recuerdos</h2>
+            <div class="fotos-egresados">
+                <img src="img/RecuerdoDefile.webp" alt="Desfile, foto 2">
+                <img src="img/RecuerdoDefile (2).webp" alt="Desfile, foto 2">
+                <img src="img/Recuerdo.webp" alt="Recuerdo, foto 1">
+                <img src="img/REcuerdo (2).webp" alt="Recuerdo, foto 2">
+                <img src="img/Recuerdo (3).webp" alt="Recuerdo, foto 3">
+                <img src="img/Recuerdo (5).webp" alt="Recuerdo, foto 4">
+                <img src="img/Recuerdo (6).webp" alt="Recuerdo, foto 5">
+                <img src="img/Viaje-LaPlata.webp" alt="Recuerdo, foto 6">
+            </div>
         </section>
     </main>
 
+    <footer>Escuela Técnica Nro 1 "Ing. José Rafael Cantón" · Brandsen, Buenos Aires</footer>
+
     <script>
-
         const carrusel = document.querySelector(".carrusel");
-        const cuerpoCarrusel = carrusel.querySelector(".cuerpoCarrusel");
+        const cuerpo = carrusel.querySelector(".cuerpoCarrusel");
         const contPuntos = carrusel.querySelector(".puntos");
-        const total = cuerpoCarrusel.children.length;
-        let actual = 0;
-        let timer;
-
-        // Un punto por cada diapositiva
+        const total = cuerpo.children.length;
+        let actual = 0, timer;
         for (let i = 0; i < total; i++) {
             const b = document.createElement("button");
             b.className = "punto";
             b.setAttribute("aria-label", "Ir a la imagen " + (i + 1));
-            b.addEventListener("click", () => {
-                ir(i);
-                reiniciar();
-            });
+            b.addEventListener("click", () => { ir(i); reiniciar() });
             contPuntos.appendChild(b);
         }
-
-
         function ir(n) {
-            actual = (n + total) % total; // vuelve al inicio/final (bucle)
-            cuerpoCarrusel.style.transform = `translateX(-${actual * 100}%)`;
+            actual = (n + total) % total;
+            cuerpo.style.transform = `translateX(-${actual * 100}%)`;
             contPuntos.querySelectorAll(".punto").forEach((p, i) => p.classList.toggle("activo", i === actual));
         }
-
-        function reiniciar() {
-            // autoplay cada 4 s
-            clearInterval(timer);
-            timer = setInterval(() => ir(actual + 1), 4000);
-        }
-
-        carrusel.querySelector(".prev").addEventListener("click", () => {
-            ir(actual - 1);
-            reiniciar();
-        });
-        carrusel.querySelector(".next").addEventListener("click", () => {
-            ir(actual + 1);
-            reiniciar();
-        });
-
+        function reiniciar() { clearInterval(timer); timer = setInterval(() => ir(actual + 1), 4000) }
+        carrusel.querySelector(".prev").addEventListener("click", () => { ir(actual - 1); reiniciar() });
+        carrusel.querySelector(".next").addEventListener("click", () => { ir(actual + 1); reiniciar() });
         carrusel.addEventListener("mouseenter", () => clearInterval(timer));
         carrusel.addEventListener("mouseleave", reiniciar);
+        ir(0); reiniciar();
 
-        ir(0);
-        reiniciar();
+        // --- FUNCIONALIDAD "VER MÁS / VER MENOS" ---
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const articlesEspecialidades = document.querySelectorAll(".especialidades article");
+
+            articlesEspecialidades.forEach(article => {
+                const h3 = article.querySelector("h3");
+
+                // Agrupa en bloques: cada <p> abre un bloque y el <ul> que lo sigue pertenece a él
+                const bloques = [];
+                Array.from(article.children).forEach(el => {
+                    if (el === h3) return;
+                    if (el.tagName === "P" || bloques.length === 0) bloques.push([el]);
+                    else bloques[bloques.length - 1].push(el);
+                });
+
+                const bloquesVisibles = 1;
+                if (bloques.length <= bloquesVisibles) return;
+
+                const ocultos = bloques.slice(bloquesVisibles).flat();
+                ocultos.forEach(el => el.hidden = true);
+
+                const btnVerMas = document.createElement("button");
+                btnVerMas.type = "button";
+                btnVerMas.className = "btn-desplegar";
+                btnVerMas.textContent = "Ver más información";
+                btnVerMas.setAttribute("aria-expanded", "false");
+
+                btnVerMas.addEventListener("click", () => {
+                    const expandido = btnVerMas.getAttribute("aria-expanded") !== "true";
+                    ocultos.forEach(el => el.hidden = !expandido);
+                    btnVerMas.setAttribute("aria-expanded", String(expandido));
+                    btnVerMas.textContent = expandido ? "Ver menos" : "Ver más información";
+                });
+
+                article.appendChild(btnVerMas);
+            });
+
+            // FOTOS
+            const galerias = document.querySelectorAll(".fotos-egresados");
+
+            galerias.forEach(galeria => {
+                const fotos = galeria.querySelectorAll("img");
+                const limiteFotos = 2;
+
+                if (fotos.length > limiteFotos) {
+                    fotos.forEach((img, idx) => {
+                        if (idx >= limiteFotos) img.style.display = "none";
+                    });
+
+                    const btnFotos = document.createElement("button");
+                    btnFotos.type = "button";
+                    btnFotos.className = "btn-desplegar";
+                    btnFotos.innerText = "Ver más fotos";
+
+                    btnFotos.addEventListener("click", () => {
+                        const expandido = btnFotos.classList.toggle("activo");
+                        fotos.forEach((img, idx) => {
+                            if (idx >= limiteFotos) img.style.display = expandido ? "block" : "none";
+                        });
+                        btnFotos.innerText = expandido ? "Ver menos fotos" : "Ver más fotos";
+                    });
+
+                    galeria.after(btnFotos);
+                }
+            });
+        });
     </script>
 
 </body>
+
 </html>
