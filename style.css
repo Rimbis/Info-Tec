@@ -514,3 +514,34 @@ footer {
     padding: 3px;
     flex-shrink: 0;
 }
+
+/* Caricaturas de Mazulla */
+.grilla-caricaturas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0
+}
+
+.grilla-caricaturas figure {
+    margin: 0;
+    padding: 8px;
+    text-align: center
+}
+
+.grilla-caricaturas figure img {
+    aspect-ratio: 5/7;
+    min-height: 0;
+    object-fit: contain;
+    background: var(--blanco)
+}
+
+.grilla-caricaturas figcaption {
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--tinta)
+}
+
+.caricaturas .cuadros img {
+    min-height: 0
+}
